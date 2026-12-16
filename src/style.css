@@ -1,14 +1,66 @@
+body{
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+padding: 0;
+box-sizing: border-box;
+}
+header{
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(9, 13, 22, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid #1f2937;
+  color: white;
+  text-align: center;
+  padding: 1rem;
+}
+header button{
+  background: none;
+  border: 1px solid white;
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 0.25rem;
+  cursor: pointer;
+  margin:5px;
+}
 #anime-grid{
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
   gap:0.5rem;
+  color: white;
+  background:rgba(17, 24, 39, 0.75);
+  padding: 0.5rem;
 
 }
 article{
   width: 50%;
   margin: 5px auto;
   text-align: center;
+  background: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--accent) 14%, #111827) 0%,
+    #0b0f19 100%
+  );
+  cursor: pointer;
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  transition: transform 0.3s ease-in-out;
+  border-radius: 0.5rem;
+}
+article:last-child {
+  grid-column: 2;
 }
 img{
   width: 100%
+}
+article:hover{
+  transform: scale(1.05);
+}
+footer{
+  text-align: center;
+  padding: 1rem;
+  background: rgba(9, 13, 22, 0.85);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid #1f2937;
+  color: white;
 }
