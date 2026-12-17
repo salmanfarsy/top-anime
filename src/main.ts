@@ -16,15 +16,28 @@ interface Anime{
 }
 
 const animeList : Anime[] = rawAnime as Anime[];
+function openSpotlight(anime: Anime):void {
 
-console.log(animeList);
+console.log(`Opening spotlight for ${anime.title}`);
+const spotlight: HTMLElement | null = document.getElementById("spotlight");
 
+if (spotlight) {
+  spotlight.innerHTML = `
+    <h2>${anime.title}</h2>
+    <img src="${anime.image}" alt="${anime.title}">
+    <p>${anime.summary}</p>
+    <p>Favorite Character: ${anime.favoriteCharacter}</p>
+  `;
+}
+
+spotlight?.classList.remove("off");
+}
 const animeGrid: HTMLElement | null = document.getElementById("anime-grid");
 
 
 function renderGrid(item: Anime[]):void {
   const gridElements = item.map((a,i)=>{
-   return `<article style="--accent: ${a.accentColor};"><h2>${a.tier}</h2>
+   return `<article style="--accent: ${a.accentColor};" data-id="${a.id}"><h2>${a.tier}</h2>
 <img src=${a.image}>
 <h3>${a.title}</h3>   
    
@@ -32,7 +45,18 @@ function renderGrid(item: Anime[]):void {
   }).join(' ')
 
   animeGrid.innerHTML = gridElements;
-  console.log(animeGrid)
+
 }
 
 renderGrid(animeList);
+animeGrid?.addEventListener("click", (e: Event) => {
+  const target = e.target as HTMLElement;
+  const article = target.closest("article");
+  if (!article) { return; }
+    const id = article.getAttribute("data-id")
+    const selectedAnime = animeList.find((a) => a.id === Number(id));
+
+      if (selectedAnime) {openSpotlight(selectedAnime);}
+      // You can add more logic here to display the selected anime details
+    
+  })
