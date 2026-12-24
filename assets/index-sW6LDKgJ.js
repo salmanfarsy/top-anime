@@ -5,7 +5,7 @@
     <p>Favorite Character: ${e.favoriteCharacter}</p>
     <button id="close-btn">Close</button>
   `),t?.style.setProperty(`--accent`,e.accentColor),document.getElementById(`close-btn`)?.addEventListener(`click`,()=>{n?.classList.add(`off`)});let n=document.getElementById(`spotlight`);n?.classList.remove(`off`)}var n=document.getElementById(`anime-grid`);function r(e){n&&(n.innerHTML=e.map(e=>`<article style="--accent: ${e.accentColor};" data-id="${e.id}"><h2>${e.tier}</h2>
-<img src=${e.image}>
+<img src=/top-anime/${e.image}>
 <h3>${e.rank}. ${e.title}</h3>   
    
    </article>`).join(` `))}r(e),n?.addEventListener(`click`,n=>{let r=n.target.closest(`article`);if(!r)return;let i=r.getAttribute(`data-id`),a=e.find(e=>e.id===Number(i));a&&t(a)});
