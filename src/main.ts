@@ -18,19 +18,25 @@ interface Anime{
 const animeList : Anime[] = rawAnime as Anime[];
 function openSpotlight(anime: Anime):void {
 
-console.log(`Opening spotlight for ${anime.title}`);
-const spotlight: HTMLElement | null = document.getElementById("spotlight");
+const spotlight: HTMLElement | null = document.getElementById("spotlight-body");
 
+console.log(spotlight);
 if (spotlight) {
   spotlight.innerHTML = `
     <h2>${anime.title}</h2>
     <img src="${anime.image}" alt="${anime.title}">
     <p>${anime.summary}</p>
     <p>Favorite Character: ${anime.favoriteCharacter}</p>
+    <button id="close-btn">Close</button>
   `;
 }
+const closeBtn: HTMLElement | null = document.getElementById("close-btn");
+closeBtn?.addEventListener("click", () => {
+  spotlightContainer?.classList.add("off");
+});
+const spotlightContainer: HTMLElement | null = document.getElementById("spotlight");
 
-spotlight?.classList.remove("off");
+spotlightContainer?.classList.remove("off");
 }
 const animeGrid: HTMLElement | null = document.getElementById("anime-grid");
 

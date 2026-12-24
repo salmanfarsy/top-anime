@@ -65,17 +65,45 @@ footer{
   color: white;
 }
 
-aside{
- 
-  position: sticky;
-  width: 100%;
+#spotlight-body {
+  position: fixed;
+  top: 0;
+  right: 25%;
+  width: 50%;
   height: 100%;
   background: rgba(9, 13, 22, 0.85);
   backdrop-filter: blur(12px);
   transition: right 0.3s ease-in-out;
   z-index: 20;
+  margin: -5px auto;
+  text-align: center;
+  color: white;
+  padding: 10px;
+  border-radius: 15px;
+  animation: popIn 0.3s ease-in-out;
 }
 
 .off{
  display: none;
+}
+
+#close-btn{
+  background: none;
+  border: 1px solid white;
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 0.25rem;
+  cursor: pointer;
+}
+
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
