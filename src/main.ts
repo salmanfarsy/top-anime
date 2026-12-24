@@ -16,6 +16,17 @@ interface Anime{
 }
 
 const animeList : Anime[] = rawAnime as Anime[];
+const navButton =document.querySelector<HTMLButtonElement>("header");
+
+navButton?.addEventListener('click', (event) => {
+  const button = (event.target as HTMLElement).closest<HTMLButtonElement>('button[data-tier]');
+  if (!button) return; // Ignore clicks outside the buttons
+
+  const tier = button.dataset.tier; // "Great", "Good", etc.
+
+  renderGrid(animeList.filter((anime) => tier === "All" || anime.tier === tier));
+});
+
 function openSpotlight(anime: Anime):void {
 
 const spotlight: HTMLElement | null = document.getElementById("spotlight-body");
@@ -30,6 +41,7 @@ if (spotlight) {
     <button id="close-btn">Close</button>
   `;
 }
+spotlight?.style.setProperty("--accent", anime.accentColor);
 const closeBtn: HTMLElement | null = document.getElementById("close-btn");
 closeBtn?.addEventListener("click", () => {
   spotlightContainer?.classList.add("off");
@@ -45,7 +57,7 @@ function renderGrid(item: Anime[]):void {
   const gridElements = item.map((a,i)=>{
    return `<article style="--accent: ${a.accentColor};" data-id="${a.id}"><h2>${a.tier}</h2>
 <img src=${a.image}>
-<h3>${a.title}</h3>   
+<h3>${a.rank}. ${a.title}</h3>   
    
    </article>`
   }).join(' ')

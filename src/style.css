@@ -24,6 +24,10 @@ header button{
   cursor: pointer;
   margin:5px;
 }
+header h1{
+font-family: 'newrocker', cursive;
+color: rgb(100, 113, 228)
+}
 #anime-grid{
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
@@ -31,6 +35,7 @@ header button{
   color: white;
   background:rgba(17, 24, 39, 0.75);
   padding: 0.5rem;
+  min-height: 100vh;
 
 }
 article{
@@ -71,7 +76,12 @@ footer{
   right: 25%;
   width: 50%;
   height: 100%;
-  background: rgba(9, 13, 22, 0.85);
+  background: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--accent) 14%, #111827) 0%,
+    #0b0f19 100%
+  );
+  box-shadow: 0 0 5px 1px rgba(255, 252, 252, 0.2);
   backdrop-filter: blur(12px);
   transition: right 0.3s ease-in-out;
   z-index: 20;
@@ -105,5 +115,37 @@ footer{
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 768px) {
+  #anime-grid {
+   display:flex;
+   flex-wrap:wrap;
+    gap:0.5rem;
+  }
+  article{
+    width: 30%;
+    height:100%;
+    font-size: 0.5rem;
+  }
+
+  #spotlight-body {
+  width: 90%;
+  top:auto;
+  right:auto;
+  height: auto;
+  font-size: 0.9rem;
+  margin: 10px auto;
+  margin-left: 2%;
+}
+header{
+  padding:5px;}
+  header h1{
+    font-size: 1rem;
+  }
+  header button{
+    padding: 0.25rem 0.5rem;
+    font-size: 0.75rem;
   }
 }
