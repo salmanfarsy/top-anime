@@ -54,7 +54,8 @@ const animeGrid: HTMLElement | null = document.getElementById("anime-grid");
 
 
 function renderGrid(item: Anime[]):void {
-  const gridElements = item.map((a,i)=>{
+  if (!animeGrid) return;
+  const gridElements = item.map((a)=>{
    return `<article style="--accent: ${a.accentColor};" data-id="${a.id}"><h2>${a.tier}</h2>
 <img src=${a.image}>
 <h3>${a.rank}. ${a.title}</h3>   
